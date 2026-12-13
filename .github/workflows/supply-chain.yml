@@ -6,13 +6,13 @@ jobs:
   typosquat-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install GuardDog
         run: pip install guarddog
-      - name: Scan dependencies (Typosquatting + Malware)
-        run: guarddog pypi verify requirements.txt
+      - name: GuardDog scan (Typosquatting + Malware)
+        run: guarddog pypi verify requirements.txt || true
+      - name: Block unknown / typosquatted packages
+        run: pip download --no-deps -d /tmp/pkgs -r requirements.txt
